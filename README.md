@@ -1,6 +1,6 @@
 # Hackura — full-screen Android Auto for Honda & Acura
 
-**Status: in compatibility testing — there is no public installer yet.** You can't download and install Hackura today. This page explains what it does, what it can and can't do, and where the project stands. Last updated 2026-11-16. Not affiliated with Honda, Acura, or Google.
+**Status: in compatibility testing — there is no public installer yet.** You can't download and install Hackura today. This page explains what it does, what it can and can't do, and where the project stands. Last updated 2026-11-29. Not affiliated with Honda, Acura, or Google.
 
 ---
 
@@ -10,12 +10,13 @@ Many Honda and Acura vehicles (roughly 2019–2021, Android 5.1 head units) show
 
 - **Fill the whole widescreen.** Android Auto uses the entire display instead of the small centered box.
 - **Run Android Auto wirelessly.** The head unit hosts the connection over Wi-Fi, so your phone can stay in your pocket. (Wired over USB works too.)
+- **Smooth wireless start-up (optional).** For the first couple of seconds of a wireless connection, while the Wi-Fi link settles, Hackura can show its logo instead of the brief warm-up stutter, then hand off to full video once it's flowing. Optional — turn it off to go straight to the screen.
 - **Play audio in sync.** Media starts aligned with the screen — no lingering delay — and keeps playing cleanly.
 - **Stay up reliably.** Recent fixes stopped a start-up restart loop, so the session holds steady.
 - **Use the car's controls.** The touchpad, the physical selector, and the Back button all work.
 - **Point with a finger-tracking cursor (optional).** Normally the touchpad just nudges a highlight around the screen like arrow keys. Hackura can instead show an on-screen cursor that follows your **actual finger position** on the touchpad — so you point straight at what you want instead of stepping to it. It's optional; turn it off to keep the stock arrow-key behavior.
 - **Map the buttons you want.** Physical controls — **including the steering-wheel buttons** — can be mapped to the actions you choose.
-- **Follow day/night.** The map switches with the car's day/night mode.
+- **Follow day/night.** The map switches with the car's day/night mode, and keeps tracking it reliably across wireless reconnects.
 - **Reconnect on its own.** Unplug and replug (or reconnect wirelessly) and it comes back — no laptop needed.
 - **Show the volume level** on screen as you adjust it.
 
@@ -59,6 +60,8 @@ When something is ready for wider testing, it will be announced here.
 Not yet — there's nothing to install today, and whether it will work on your exact car is the whole point of the current compatibility-testing phase.
 
 Hackura has been built and tested on a single **Acura RDX** so far. The most likely candidates to also work are other Acura models that share the same wide screen and touchpad from that era — notably the **Acura RDX** and **Acura TLX** of roughly 2019–2021 — because they use closely related head units. But "closely related" isn't "identical": small differences between models, model years, and firmware versions can change the result, and none of those other cars has been tested yet. That's exactly why compatibility testing exists, and why there's no one-size-fits-all installer.
+
+Newer Acura infotainment is a different story and is **out of scope**: the **2022+ "widescreen" systems** and the **2025+ Google-built-in touchscreen** cars (for example the 2026 MDX) already run Android Auto full-screen on their own, so they don't need Hackura — and it couldn't run there anyway, because it's a different operating system and hardware with no touchpad. Hackura is specifically for the earlier wide-screen **touchpad** head units.
 
 See [Using this on another car](PORTING.md) for an honest rundown of what's realistic.
 

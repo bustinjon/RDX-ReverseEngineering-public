@@ -4150,8 +4150,8 @@
     },
     {
       "path": "CURRENT-FINDINGS.md",
-      "bytes": 11707,
-      "sha256": "b0156b43eec565801aeed433625e05f5101a1ea25c1d709cff3a91eab90716e0"
+      "bytes": 11883,
+      "sha256": "1141dd4fe7263bb52f1e320c196a9e2aeea8a7bd0e7756dcefbc614cb474e7f2"
     },
     {
       "path": "diagnostic-app/AndroidManifest.xml",
@@ -4190,8 +4190,8 @@
     },
     {
       "path": "LATEST-TEST-PLAN.md",
-      "bytes": 19891,
-      "sha256": "19b57fe13d9ae110de1a120af07d9ac22f20559568f34a6ea00f02f0f5cae554"
+      "bytes": 20201,
+      "sha256": "5b9c4a215a1f5ccc0c52e5f13847e5f3c33e22a4a2e42410d59b59b21878b984"
     },
     {
       "path": "NOTES.md",
@@ -4205,8 +4205,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7476,
-      "sha256": "15415c00bf19f63ed29ddae7895696c8320ff17c5d257bf456de459a529f0d64"
+      "bytes": 8283,
+      "sha256": "938d4e57083c6890df7923ec7b445b06e3a88b7325e4fb95b707e372d70a33f0"
     },
     {
       "path": "scripts/Analyze-RdxArchives.ps1",

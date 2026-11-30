@@ -1,6 +1,6 @@
 # Build log, results and to-do list
 
-> **For a plain-language overview, start with the [README](README.md).** This is the detailed developer build log. As of 2026-11-16 the project is in compatibility testing and there is no public installer. The entries below run from early November; the most recent work (not yet detailed here) kept the Android Auto session alive through transient video-decoder back-pressure — fixing an AA-start restart loop — and removed the ~1–2 s audio start-up delay by flushing the platform audio buffer once per playback period. That newest build is awaiting its next car test.
+> **For a plain-language overview, start with the [README](README.md).** This is the detailed developer build log. As of 2026-11-29 the project is in compatibility testing and there is no public installer. The entries below run from early November; more recent work (not all detailed here) kept the Android Auto session alive through transient video-decoder back-pressure — fixing an AA-start restart loop — removed the ~1–2 s audio start-up delay by flushing the platform audio buffer once per playback period, moved input dispatch off the UI thread to stop a rare input-timeout restart, made the day/night display-mode watcher keep retrying so it never gets stuck across a wireless reconnect, and added an optional wireless start-up logo that covers the first seconds while the Wi-Fi link settles (audio stays muted until the video is flowing). The newest build is in testing.
 
 ## November 4–10, 2026
 
