@@ -6,30 +6,28 @@
 
 ## What Hackura does
 
-Many Honda and Acura vehicles (roughly 2019–2021, Android 5.1 head units) show Android Auto in a small box in the middle of a wide screen, with black bars down the sides. Hackura is an experimental app that changes that. On the one car it's been built for so far, it can:
+Many Honda and Acura vehicles (roughly 2019–2021, Android 5.1 head units) show Android Auto in a small box in the middle of a wide screen, with black bars down the sides, controlled only by the touchpad. Hackura is an experimental app that adds what the factory system doesn't. On the one car it's been built for so far, it can:
 
-- **Fill the whole widescreen.** Android Auto uses the entire display instead of the small centered box.
-- **Run Android Auto wirelessly.** The head unit hosts the connection over Wi-Fi, so your phone can stay in your pocket. (Wired over USB works too.)
-- **Smooth wireless start-up (optional).** For the first couple of seconds of a wireless connection, while the Wi-Fi link settles, Hackura can show its logo instead of the brief warm-up stutter, then hand off to full video once it's flowing. Optional — turn it off to go straight to the screen.
-- **Play audio in sync.** Media starts aligned with the screen — no lingering delay — and keeps playing cleanly.
-- **Stay up reliably.** Recent fixes stopped a start-up restart loop, so the session holds steady.
-- **Use the car's controls.** The touchpad, the physical selector, and the Back button all work.
-- **Point with a finger-tracking cursor (optional).** Normally the touchpad just nudges a highlight around the screen like arrow keys. Hackura can instead show an on-screen cursor that follows your **actual finger position** on the touchpad — so you point straight at what you want instead of stepping to it. It's optional; turn it off to keep the stock arrow-key behavior.
-- **Map the buttons you want.** Physical controls — **including the steering-wheel buttons** — can be mapped to the actions you choose.
-- **Follow day/night.** The map switches with the car's day/night mode, and keeps tracking it reliably across wireless reconnects.
-- **Reconnect on its own.** Unplug and replug (or reconnect wirelessly) and it comes back — no laptop needed.
-- **Show the volume level** on screen as you adjust it.
+- **Fill the whole widescreen.** Android Auto uses the entire display instead of the small centered box. This is the core of what Hackura is for.
+- **Run Android Auto wirelessly, hosted by the car.** The head unit itself hosts the connection over Wi-Fi — no dongle and no root — so your phone can stay in your pocket. Many of these cars have no wireless Android Auto at all from the factory. (Wired over USB works too.)
+- **Point with a finger-tracking cursor (optional).** The stock touchpad only nudges a highlight around the screen like arrow keys. Hackura can instead show a cursor that follows your **actual finger position** on the touchpad, so you point straight at what you want instead of stepping to it. Optional — turn it off for the stock arrow-key behavior.
+- **Remap the car's buttons — including the steering wheel.** Physical controls can be mapped to the actions you choose, which the factory software doesn't let you do.
+- **Cover the wireless warm-up with its logo (optional).** For the first couple of seconds of a wireless connection, while the Wi-Fi link settles, Hackura can show its logo instead of the brief start-up stutter, then hand off to full video once it's flowing. Optional.
 
-### Works right alongside your car's features
+### Everything the car already did still works
 
-Turning on Hackura doesn't take over the car. These keep working normally:
+Hackura draws on top of the car's system without taking it over, so the factory features keep working. These aren't Hackura's doing — they're just not broken by it:
 
+- The touchpad, the physical selector, and the Back button
 - Reverse camera
 - Bluetooth phone calls, including answering and the steering-wheel call buttons
 - Google Maps routes and turn-by-turn
 - Navigation voice prompts (music ducks for them, then comes back)
 - Google Assistant — the on-screen mic and "Hey Google," even with the fan on high
 - The console **Next / Previous** track buttons
+- Day/night — the map follows the car's day/night mode
+- The on-screen volume level as you adjust it
+- Coming back on its own after an unplug or power-off, with no laptop
 
 ### What it can't do (locked by the carmaker)
 

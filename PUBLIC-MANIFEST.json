@@ -4205,8 +4205,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8283,
-      "sha256": "938d4e57083c6890df7923ec7b445b06e3a88b7325e4fb95b707e372d70a33f0"
+      "bytes": 8202,
+      "sha256": "0b226261f26f560ce9ed0fc70cb7bcc5dcb856bee3a7594297535f2c2bc68a7e"
     },
     {
       "path": "scripts/Analyze-RdxArchives.ps1",
