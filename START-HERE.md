@@ -16,8 +16,7 @@ This repository is a **sanitized research snapshot** — source, findings, and t
 
 - **[Using this on another car](PORTING.md)** — an honest rundown of what adapting it involves.
 - **The receiver source** — `analysis/parallel-aa-receiver/usb-helper/source/` (effective sources, override shared files by name) and `analysis/parallel-aa-receiver/src/` (shared).
-- **The research write-ups** — under `analysis/`, including the review trail behind each change.
-- **[PUBLIC-MANIFEST.json](PUBLIC-MANIFEST.json)** — SHA-256 of every exported file.
+- **[PUBLIC-MANIFEST.json](PUBLIC-MANIFEST.json)** — SHA-256 of every published file.
 
 Portable host tests (JDK 17, no car needed):
 

@@ -51,7 +51,7 @@ Source candidate: **v6h-media-input-a**, original local APK SHA-256 `A2F4785466A
 | Untimed operation | A prepared untimed session survived beyond the previous short-test cutoff; manual log collection/cleanup completed | Not a multi-hour stability pass. Normal USB/lifecycle termination still applies |
 | Offline validation |77 media/input/volume checks and10 navigation-focus requests pass; a negative control detects the original navigation-focus defect | Java tests do not simulate OEM broadcast/UI, actual JNI/native delivery, phone focus decisions or car behavior |
 
-See [current test plan](LATEST-TEST-PLAN.md), [Diagnostics failure investigation](analysis/agent-reviews/diagnostic-shortcut-20261031/REPORT.md), [rollback](analysis/test-prep/diagnostic-rollback-20261031/REPORT.md), [stock Spotify comparison](analysis/agent-reviews/spotify-stock-aa-20261101/REPORT.md), [navigation-focus investigation](analysis/agent-reviews/maps-route-20261031/REPORT.md), [Spotify evidence](analysis/agent-reviews/spotify-row-mechanism-20261031/REPORT.md), and [candidate report](analysis/test-prep/media-input-fixes-20261031/REPORT.md). The receiver native library, protocol material, original device logs and private captures remain withheld.
+See the [current test plan](LATEST-TEST-PLAN.md). The detailed investigations behind these results — the diagnostics failure and rollback, the stock‑Spotify comparison, the navigation‑focus work and the candidate reports — are kept in the private research repository, along with the receiver native library, protocol material, original device logs and private captures.
 
 ## Historical bounded v5 test — October 30
 
@@ -67,7 +67,7 @@ Earlier tested helper: **v6h-pad-select-v5**, APK SHA-256 `98E6A0015F249960B7730
 | Bluetooth isolation | Operator reported audible music both with Bluetooth Media audio on and off | Switch state operator-observed; phase transition timestamps not recorded; internal output route unknown |
 | Cleanup | Independent watchdog completed; original accessibility settings matched; owned helper/capture/watchdog processes absent | Bounded helper test, not persistent deployment |
 
-The final raw capture is retained privately. SHA-256: `925553B76FFEEC2171FC91F627BFA3497892CFDD0386CFBB726414DEF0F7C2B8`. Sanitized result: [final test report](analysis/test-prep/runs/helper_20261030T230138_7ab757e6aae544d4b459621dc6365130/RESULTS.md). These are bounded observations, not a claim that all Android Auto functions work.
+The final raw capture is retained privately. SHA-256: `925553B76FFEEC2171FC91F627BFA3497892CFDD0386CFBB726414DEF0F7C2B8`. The sanitized result is kept in the private research repository. These are bounded observations, not a claim that all Android Auto functions work.
 
 ## Discoveries useful for another car
 
