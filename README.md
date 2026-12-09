@@ -103,7 +103,7 @@ Not sure which head unit you have? The installer's **Compatibility check** reads
 
 ## Good to know
 
-- **Honda shows a "Non‑authorized app" warning.** Because Hackura isn't signed by Honda, the head unit shows a *"Non‑authorized by Honda"* message — this is expected for any app the carmaker didn't sign, and it's harmless. Hackura dismisses it for you automatically. (Just never tap **"Remove all"** on that warning — that uninstalls Hackura.) This hasn't been tested alongside an active **AcuraLink** subscription, but we have no reason to expect it interferes.
+- **Honda shows a "Non‑authorized app" warning.** Because Hackura isn't signed by Honda, the head unit shows a *"Non‑authorized by Honda"* message — this is expected for any app the carmaker didn't sign, and it's harmless. Hackura dismisses it for you automatically. (Just never tap **"Remove all"** on that warning — that uninstalls Hackura.) If you ever want the message gone completely, the installer's **Uninstall** puts the car back to stock, and ticking **"Return to stock"** during uninstall also clears Honda's warning history so the message stops appearing — worth doing only if you don't plan to reinstall, since installing any app again brings the warning back. This hasn't been tested alongside an active **AcuraLink** subscription, but we have no reason to expect it interferes.
 
 - **Nothing proprietary is redistributed.** Hackura's own code is ours — it contains no Honda or Google proprietary code. The handful of vehicle‑specific pieces it needs are read **from your own car over ADB** when you build your own copy; they come from the car you already own, and are never shipped or shared by the project. That's also why there can't be one shared download — your copy is built from your car.
 
