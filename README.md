@@ -23,6 +23,7 @@ Last updated 2026‑12‑09 · Not affiliated with Honda, Acura, or Google.
 - [It runs on top, not inside](#it-runs-on-top-not-inside)
 - [Where the project stands](#where-the-project-stands)
 - [Can I try it on my car?](#can-i-try-it-on-my-car)
+- [Good to know](#good-to-know)
 - [For developers](#for-developers)
 
 ---
@@ -71,7 +72,7 @@ Hackura does **not** replace or modify your car's built‑in Android Auto, or an
 
 ## Where the project stands
 
-Hackura is **experimental research**, built and tested on one owner's own car. There is **no installer to download yet**, for two honest reasons:
+Hackura is **experimental research**, built and car‑tested on real vehicles — **two so far** (a 2019 and a 2021 Acura RDX, owned and driven by different people). There is still **no installer to download yet**, for two honest reasons:
 
 1. **It's still being tested.** Every change is flashed to a real car and checked one at a time. Compatibility across model years and firmware versions hasn't been worked out yet.
 2. **It can't ship as one app for everyone.** Making Android Auto run this way depends on material that lives inside *your own car*. An app that already contained that material couldn't be handed out. The plan is a **setup tool** each owner runs once to build their own copy from their own vehicle — and that tool isn't released yet either.
@@ -80,11 +81,35 @@ When something is ready for wider testing, it will be announced here.
 
 ## Can I try it on my car?
 
-**Not yet** — there's nothing to install today, and whether it will work on your exact car is the whole point of the current compatibility‑testing phase.
+**Not yet** — there's no public installer today. But compatibility testing has started, and so far it's going well.
 
-Hackura has been built and tested on a single **Acura RDX** so far. The most likely candidates to also work are other wide‑screen Acura models of that era — notably the **Acura RDX** and **Acura TLX**, roughly **2019–2021** — because they use closely related head units. But "closely related" isn't "identical": small differences between models, years, and firmware can change the result, and none of those other cars has been tested yet.
+**What matters is the head unit, not the model year.** These cars use a Gen1 "D‑generation" touchpad head unit (Android 5.1.1, 1920×720). Any RDX or TLX on that same head unit should behave the same — which is exactly what the testing is confirming.
+
+**✅ Confirmed working** — built, installed, and driven:
+- **Acura RDX 2021** — the primary development car
+- **Acura RDX 2019** — an independent tester's car (different owner, different phone). The vehicle‑specific piece came out byte‑identical to the 2021, which is strong evidence the result doesn't depend on the model year.
+
+**🔎 Expected to work** — same head unit, testers wanted:
+- **Acura RDX 2020**
+- **Acura TLX 2021–2023**
+
+**🚫 Out of scope** — the refreshed **2022+ RDX / MDX** and the **2025+ MDX** already have full‑screen Android Auto built in (a newer head unit, or a different operating system), so they don't need Hackura and it won't run on them.
+
+Not sure which head unit you have? The installer's **Compatibility check** reads it (installs nothing) and produces a report — that's the first step to adding your car to the list.
 
 ➡️ More detail: **[What works today](CURRENT-FINDINGS.md)** · **[Latest build & test plan](LATEST-TEST-PLAN.md)**
+
+---
+
+## Good to know
+
+- **Honda shows a "Non‑authorized app" warning.** Because Hackura isn't signed by Honda, the head unit shows a *"Non‑authorized by Honda"* message — this is expected for any app the carmaker didn't sign, and it's harmless. Hackura dismisses it for you automatically. (Just never tap **"Remove all"** on that warning — that uninstalls Hackura.) This hasn't been tested alongside an active **AcuraLink** subscription, but we have no reason to expect it interferes.
+
+- **Nothing proprietary is redistributed.** Hackura's own code is ours — it contains no Honda or Google proprietary code. The handful of vehicle‑specific pieces it needs are read **from your own car over ADB** when you build your own copy; they come from the car you already own, and are never shipped or shared by the project. That's also why there can't be one shared download — your copy is built from your car.
+
+- **You can send logs to help.** Hackura can **save a log on the car** that you hand to the developer to diagnose problems and improve compatibility (**Save logs** in the app, or **Copy car logs** in the installer). Right now, testing is focused on two things, and these logs are what move them forward:
+  1. **Wireless Android Auto stability** — chasing occasional audio/video freezing.
+  2. **Car compatibility** — confirming which vehicles work (see the list above).
 
 ---
 

@@ -2,6 +2,10 @@
 
 > **For a plain-language overview, start with the [README](README.md).** This page is the detailed, developer-facing record of what has actually been car-tested, each item with its limits. The dates below are when each observation was made; they are kept for the record. As of 2026-11-29 the project is in compatibility testing with no public installer. Some entries below are superseded by later builds: the Android-Auto-start restart loop and the audio start-up delay were fixed, configurable button mapping now reaches the **steering-wheel buttons** that a Nov 4 row lists as "not reachable," day/night now keeps tracking reliably across wireless reconnects, and an optional start-up logo now covers the first seconds of a wireless connection while the Wi-Fi link settles. See the [latest build and test plan](LATEST-TEST-PLAN.md).
 
+## Compatibility confirmed
+
+Hackura has now been built, installed and driven on **two cars owned by different people**: a **2021 Acura RDX** (the primary development car) and a **2019 Acura RDX** (an independent tester, different phone). Both use the same Gen1 "D‑generation" touchpad head unit (software `D.1.6.4`, Android 5.1.1, 1920×720). The vehicle‑specific native library extracted from the 2019 car came out **byte‑identical** to the 2021's — strong evidence the result tracks the head‑unit generation, not the model year. Expected next, same head unit, testers wanted: **RDX 2020** and **TLX 2021–2023**. The refreshed **2022+ RDX/MDX** and **2025+ MDX** are out of scope (they already have full‑screen Android Auto built in).
+
 ## November 4–5, 2026
 
 Current build: the working long-drive build plus seven car-tested changes (Maps focus, navigation voice, microphone, console track buttons, day/night, Home minimize / side-panel return, volume display). A ~25 min continuous drive on it had no drop-out. Details, hashes and limits: [current build, results and to-do](LATEST-TEST-PLAN.md).
