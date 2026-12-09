@@ -1,6 +1,6 @@
 # What works today — tested results
 
-> **For a plain-language overview, start with the [README](README.md).** This page is the detailed, developer-facing record of what has actually been car-tested, each item with its limits. The dates below are when each observation was made; they are kept for the record. As of 2026-11-29 the project is in compatibility testing with no public installer. Some entries below are superseded by later builds: the Android-Auto-start restart loop and the audio start-up delay were fixed, configurable button mapping now reaches the **steering-wheel buttons** that a Nov 4 row lists as "not reachable," day/night now keeps tracking reliably across wireless reconnects, and an optional start-up logo now covers the first seconds of a wireless connection while the Wi-Fi link settles. See the [latest build and test plan](LATEST-TEST-PLAN.md).
+> **For a plain-language overview, start with the [README](README.md).** This page is the detailed, developer-facing record of what has actually been car-tested, each item with its limits. The dates below are when each observation was made; they are kept for the record. As of 2026-12-09 the project is in compatibility testing with no public installer. Some entries below are superseded by later builds: the Android-Auto-start restart loop and the audio start-up delay were fixed, configurable button mapping now reaches the **steering-wheel buttons** that a Nov 4 row lists as "not reachable," day/night now keeps tracking reliably across wireless reconnects, and an optional start-up logo now covers the first seconds of a wireless connection while the Wi-Fi link settles. See the [latest build and test plan](LATEST-TEST-PLAN.md).
 
 ## Compatibility confirmed
 
@@ -18,12 +18,12 @@ Current build: the working long-drive build plus seven car-tested changes (Maps 
 | Navigation voice | Prompts play in full; music ducks and returns | Fixed two receiver bugs (cleared queue on stop; internal duck reported as lost focus) |
 | Assistant | On-screen mic and hotword work, also with the fan on high | No OEM mic-mode switch (privileged) |
 | Console Next/Previous | One track per press; holds ignored | Long press also triggers the OEM fast-forward on its selected source |
-| Steering-wheel Next/Previous and talk | Not reachable | OEM vehicle broadcast `autovcs.buttons_pressed` requires a system permission |
+| Steering-wheel Next/Previous and talk | Now work (later builds) | The raw OEM broadcast `autovcs.buttons_pressed` needs a system permission, so track buttons are handled through the OEM audio source and the talk button through the voice-focus path (opens Gemini) |
 | Day/night | Map follows the car within ~5 s | Read-only call to the display-mode service |
 | Replug | AA reconnects without the laptop | — |
 | Volume level display | Works | From Android's open master-volume broadcast; the OEM amplifier broadcast is protected |
 | Vehicle speed/gear signals | Not possible | Broadcasts require signature/system permissions |
-| After power-off | Accessibility comes back disabled, so the auto-clicker is off | Persistent mode built, not yet car-tested |
+| After power-off | "Start without laptop" brings the receiver and its accessibility back by itself | Needs a one-time ADB permission grant (done by the installer); car-tested working since Nov 7 |
 | Return to AA after Home | Works | Home minimizes; the side-panel button returns; observed through the accessibility key filter |
 
 ## November 3 snapshot

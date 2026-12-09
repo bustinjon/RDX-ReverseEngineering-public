@@ -11,13 +11,13 @@
     },
     {
       "path": "CURRENT-FINDINGS.md",
-      "bytes": 12280,
-      "sha256": "6158cdf373da0e94fe9d1a840c196fd6aef73686d3ff1aa65f9c59f317974d55"
+      "bytes": 12480,
+      "sha256": "a7acb43a6be5fed99500784ab7610eeae4e991bfd59e805303c464b978bc2cba"
     },
     {
       "path": "LATEST-TEST-PLAN.md",
-      "bytes": 20201,
-      "sha256": "5b9c4a215a1f5ccc0c52e5f13847e5f3c33e22a4a2e42410d59b59b21878b984"
+      "bytes": 20656,
+      "sha256": "1bf6cbeff94738da91be132690313a8d8c3797a2b10bc85876c7b70a0c4d67b1"
     },
     {
       "path": "PORTING.md",
