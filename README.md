@@ -111,6 +111,8 @@ Not sure which head unit you have? The installer's **Compatibility check** reads
   1. **Wireless Android Auto stability** — chasing occasional audio/video freezing.
   2. **Car compatibility** — confirming which vehicles work (see the list above).
 
+- **Occasional wireless freeze?** A brief audio/video freeze on a wireless connection is a known wireless‑Android‑Auto quirk (it's the phone's Wi‑Fi power management, not the car). If it bothers you, these phone tweaks usually help — none are required: set **Android Auto** to **unrestricted battery**; turn off your phone's Wi‑Fi **"auto‑switch to mobile data" / Wi‑Fi assistant**; keep the car's **Bluetooth "Media audio" off** (phone calls stay on); and keep **Android Auto updated**. A proper car‑side fix is still being worked on — if it happens to you, a saved log helps (above).
+
 ---
 
 ## For developers
