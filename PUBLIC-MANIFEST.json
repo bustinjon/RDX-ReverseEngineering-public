@@ -11,13 +11,13 @@
     },
     {
       "path": "CURRENT-FINDINGS.md",
-      "bytes": 12434,
-      "sha256": "e30d468a263f9772b3780deb142676c2625c2929e6b690a7e88400e0b3b76597"
+      "bytes": 12526,
+      "sha256": "def3027d482a4906ac98804a17a344bab6db70a09d6d72c18b517a7bb0a64c48"
     },
     {
       "path": "LATEST-TEST-PLAN.md",
-      "bytes": 20656,
-      "sha256": "1bf6cbeff94738da91be132690313a8d8c3797a2b10bc85876c7b70a0c4d67b1"
+      "bytes": 20740,
+      "sha256": "eacc61ed4a9a68e9ef28868d7c4bf93567e5f419e7a5c7e6f592894e6332bd7a"
     },
     {
       "path": "PORTING.md",
@@ -27,12 +27,12 @@
     {
       "path": "README.md",
       "bytes": 11840,
-      "sha256": "add5e90fb37c57ec079f2b69e91250389db9d81b90e004d56a983c6d2faab072"
+      "sha256": "a4118197896f64f5a37c18bba16f53ab187bbb2354bfb69483ad04f754e60abc"
     },
     {
       "path": "START-HERE.md",
-      "bytes": 3021,
-      "sha256": "4fb015e77aeaf6deb4b7c6a69ae0db135a53747a8cd6df33b14d3869ba3cc76f"
+      "bytes": 3019,
+      "sha256": "1645dfa8f4b9766ba21ffd216148928df4b68632c51212a9090dae12a2d5fcd5"
     },
     {
       "path": "analysis/parallel-aa-receiver/src/com/google/android/projection/common/BufferPool.java",

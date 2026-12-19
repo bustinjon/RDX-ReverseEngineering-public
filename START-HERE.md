@@ -1,6 +1,6 @@
 # Start here
 
-New to this repo? Read the **[README](README.md)** first — it explains what Hackura is, what it can and can't do, and how to try the **closed‑beta setup kit** (it builds your copy from your own car).
+New to this repo? Read the **[README](README.md)** first — it explains what Hackura is, what it can and can't do, and how to try the **open‑beta setup kit** (it builds your copy from your own car).
 
 This page is the map of everything else.
 

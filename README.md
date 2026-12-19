@@ -6,7 +6,7 @@
 
 *Fill the whole screen. Go wireless without a dongle. Point with your finger, not arrow keys.*
 
-**🧪 Status: closed beta — the build‑from‑your‑car setup kit is available below.**
+**🧪 Status: open beta — the build‑from‑your‑car setup kit is available below.**
 Last updated 2026‑12‑18 · Not affiliated with Honda, Acura, or Google.
 
 ☕ **Like the project? [Support development on Ko‑fi](https://ko-fi.com/bustinjon)**
@@ -15,7 +15,7 @@ Last updated 2026‑12‑18 · Not affiliated with Honda, Acura, or Google.
 
 ---
 
-> **Hackura is in closed beta — there's now a setup kit you can download and run.** It's still experimental, built and tested on a handful of real cars. Because the pieces that make this work live *inside your own car*, there's no one‑size app to hand out — instead the kit **builds your own copy from your own vehicle** and installs it (Windows PC + a USB cable). This page explains what it does, what it deliberately can't do, and how to try it — in plain language.
+> **Hackura is in open beta — there's now a setup kit you can download and run.** It's still experimental, built and tested on a handful of real cars. Because the pieces that make this work live *inside your own car*, there's no one‑size app to hand out — instead the kit **builds your own copy from your own vehicle** and installs it (Windows PC + a USB cable). This page explains what it does, what it deliberately can't do, and how to try it — in plain language.
 
 ## Contents
 
@@ -74,7 +74,7 @@ Hackura does **not** replace or modify your car's built‑in Android Auto, or an
 
 ## Where the project stands
 
-Hackura is **experimental research**, built and car‑tested on real vehicles — across the Acura RDX (2019–2021) and TLX (2021–2023) line, owned and driven by different people. It's now in **closed beta**: the **setup tool** is available (see below). Two things to keep in mind, honestly:
+Hackura is **experimental research**, built and car‑tested on real vehicles — across the Acura RDX (2019–2021) and TLX (2021–2023) line, owned and driven by different people. It's now in **open beta**: the **setup tool** is available (see below). Two things to keep in mind, honestly:
 
 1. **It's still being tested.** Every change is flashed to a real car and checked one at a time. Compatibility across model years and firmware versions is still being worked out — which is exactly what the beta is for.
 2. **There's no one‑size app — and there can't be.** Making Android Auto run this way depends on material that lives inside *your own car*. An app that already contained that material couldn't be handed out. So instead of a prebuilt app, the **setup kit** each owner runs once **builds their own copy from their own vehicle**. Nothing proprietary is shipped or shared.
@@ -83,7 +83,7 @@ Newer builds and findings are announced here as testing continues.
 
 ## Can I try it on my car?
 
-**Yes — closed beta.** Here's how it works.
+**Yes — it's in open beta.** Here's how it works.
 
 ### Download
 ➡️ **[Get the latest kit from the Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — the current build is **T400c** (`HackuraTesterKit-T400c.zip`). The kit is **scrub‑clean**: no credentials and no car‑specific material. It builds your copy from *your* car.
