@@ -9,6 +9,8 @@
 **🧪 Status: closed beta — the build‑from‑your‑car setup kit is available below.**
 Last updated 2026‑12‑18 · Not affiliated with Honda, Acura, or Google.
 
+☕ **Like the project? [Support development on Ko‑fi](https://ko-fi.com/bustinjon)**
+
 </div>
 
 ---
@@ -72,7 +74,7 @@ Hackura does **not** replace or modify your car's built‑in Android Auto, or an
 
 ## Where the project stands
 
-Hackura is **experimental research**, built and car‑tested on real vehicles — a 2019 and a 2021 Acura RDX, owned and driven by different people. It's now in **closed beta**: the **setup tool** is available (see below). Two things to keep in mind, honestly:
+Hackura is **experimental research**, built and car‑tested on real vehicles — across the Acura RDX (2019–2021) and TLX (2021–2023) line, owned and driven by different people. It's now in **closed beta**: the **setup tool** is available (see below). Two things to keep in mind, honestly:
 
 1. **It's still being tested.** Every change is flashed to a real car and checked one at a time. Compatibility across model years and firmware versions is still being worked out — which is exactly what the beta is for.
 2. **There's no one‑size app — and there can't be.** Making Android Auto run this way depends on material that lives inside *your own car*. An app that already contained that material couldn't be handed out. So instead of a prebuilt app, the **setup kit** each owner runs once **builds their own copy from their own vehicle**. Nothing proprietary is shipped or shared.
@@ -84,7 +86,7 @@ Newer builds and findings are announced here as testing continues.
 **Yes — closed beta.** Here's how it works.
 
 ### Download
-➡️ **[HackuraTesterKit‑T400c.zip](downloads/HackuraTesterKit-T400c.zip)** — the setup kit (Windows). It's **scrub‑clean**: it contains no credentials and no car‑specific material. It builds your copy from *your* car.
+➡️ **[Get the latest kit from the Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — the current build is **T400c** (`HackuraTesterKit-T400c.zip`). The kit is **scrub‑clean**: no credentials and no car‑specific material. It builds your copy from *your* car.
 
 ### What you need
 - A **Windows PC** and a **USB‑A → USB‑C cable** (an ordinary phone cable) to connect the PC to the head unit.
@@ -103,13 +105,11 @@ A full step‑by‑step walkthrough (`USING-THE-INSTALLER.md`) is included insid
 
 **What matters is the head unit, not the model year.** These cars use a Gen1 "D‑generation" touchpad head unit (Android 5.1.1, 1920×720). Any RDX or TLX on that same head unit should behave the same — which is exactly what the testing is confirming.
 
-**✅ Confirmed working** — built, installed, and driven:
-- **Acura RDX 2021** — the primary development car
-- **Acura RDX 2019** — an independent tester's car (different owner, different phone). The vehicle‑specific piece came out byte‑identical to the 2021, which is strong evidence the result doesn't depend on the model year.
-
-**🔎 Expected to work** — same head unit, testers wanted:
-- **Acura RDX 2020**
+**✅ Confirmed working** — built, installed, and driven by testers:
+- **Acura RDX 2019–2021**
 - **Acura TLX 2021–2023**
+
+All use the same Gen1 "D‑generation" head unit, and the vehicle‑specific piece has come out identical across cars — which is why it tracks the head unit, not the model year. **Other model years on this same head unit are welcome to test**; the Compatibility check (below) reads yours and tells you if it matches.
 
 **🚫 Out of scope** — the refreshed **2022+ RDX / MDX** and the **2025+ MDX** already have full‑screen Android Auto built in (a newer head unit, or a different operating system), so they don't need Hackura and it won't run on them.
 
@@ -135,13 +135,19 @@ Not sure which head unit you have? The installer's **Compatibility check** reads
 
 ## For developers
 
-This repository is a **sanitized research snapshot** — the source, the findings, and the reasoning behind each change. The beta **setup kit** (in [`downloads/`](downloads/)) builds and installs a working copy from your own car; the repo itself still contains **no** vendor libraries, protocol credentials, or prebuilt receiver — those are produced locally, from your vehicle.
+This repository is a **sanitized research snapshot** — the source, the findings, and the reasoning behind each change. The beta **setup kit** (on the [Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)) builds and installs a working copy from your own car; the repo itself still contains **no** vendor libraries, protocol credentials, or prebuilt receiver — those are produced locally, from your vehicle.
 
-- 📦 **[Beta setup kit](downloads/HackuraTesterKit-T400c.zip)** — build & install from your own car (Windows)
+- 📦 **[Beta setup kit (Releases)](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — build & install from your own car (Windows)
 - 🧭 **[START-HERE.md](START-HERE.md)** — a map of the whole repo
 - 🔧 **[Porting to another car](PORTING.md)** — an honest rundown of what adapting it involves
 - 📂 **Receiver source** — [`analysis/parallel-aa-receiver/`](analysis/parallel-aa-receiver/)
 - ✅ **Portable host tests** (JDK 17, no car needed) — [`tools/car-test/`](tools/car-test/)
+
+---
+
+## Support the project
+
+Hackura is free, and it's built in spare time on real hardware. If it's useful to you, you can **[buy me a coffee on Ko‑fi ☕](https://ko-fi.com/bustinjon)** — completely optional, and it helps cover testing costs.
 
 ---
 

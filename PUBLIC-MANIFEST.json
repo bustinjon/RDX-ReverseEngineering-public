@@ -6,13 +6,13 @@
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 574,
-      "sha256": "c263d6fa340fb07ee61ba07ff5481c0a89612c1e453f236d33e74cd502fd8d23"
+      "bytes": 436,
+      "sha256": "1b25f3b7704ea938df874ecec4cb4b1207e357455be0240c823e112f436db301"
     },
     {
       "path": "CURRENT-FINDINGS.md",
-      "bytes": 12480,
-      "sha256": "a7acb43a6be5fed99500784ab7610eeae4e991bfd59e805303c464b978bc2cba"
+      "bytes": 12434,
+      "sha256": "e30d468a263f9772b3780deb142676c2625c2929e6b690a7e88400e0b3b76597"
     },
     {
       "path": "LATEST-TEST-PLAN.md",
@@ -26,13 +26,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 11271,
-      "sha256": "6488578e248220a494034130ace5fe7bbdb79360a9482f399240bd47b71e7027"
+      "bytes": 11840,
+      "sha256": "add5e90fb37c57ec079f2b69e91250389db9d81b90e004d56a983c6d2faab072"
     },
     {
       "path": "START-HERE.md",
-      "bytes": 2903,
-      "sha256": "f01f004562252227b0cfe25a3da21cc2b753f5af626fb6e58a74ede07b8a719e"
+      "bytes": 3021,
+      "sha256": "4fb015e77aeaf6deb4b7c6a69ae0db135a53747a8cd6df33b14d3869ba3cc76f"
     },
     {
       "path": "analysis/parallel-aa-receiver/src/com/google/android/projection/common/BufferPool.java",
@@ -233,11 +233,6 @@
       "path": "diagnostic-app/source/org/rdxresearch/diagnostics/DiagnosticActivity.java",
       "bytes": 8794,
       "sha256": "0d4fb154857d02ae1ab24e23cea9220d0ba1af3df1132a6ebb11ccfc54b199bb"
-    },
-    {
-      "path": "downloads/HackuraTesterKit-T400c.zip",
-      "bytes": 4180670,
-      "sha256": "b351ed0bd17252fc6e8702aa61d533417a1a07500e949a908c9549b10f37c22e"
     },
     {
       "path": "downloads/headunit-diagnostics-0.1.0-build.json",

@@ -4,7 +4,7 @@
 
 ## Compatibility confirmed
 
-Hackura has now been built, installed and driven on **two cars owned by different people**: a **2021 Acura RDX** (the primary development car) and a **2019 Acura RDX** (an independent tester, different phone). Both use the same Gen1 "D‑generation" touchpad head unit (software `D.1.6.4`, Android 5.1.1, 1920×720). The vehicle‑specific native library extracted from the 2019 car came out **byte‑identical** to the 2021's — strong evidence the result tracks the head‑unit generation, not the model year. Expected next, same head unit, testers wanted: **RDX 2020** and **TLX 2021–2023**. The refreshed **2022+ RDX/MDX** and **2025+ MDX** are out of scope (they already have full‑screen Android Auto built in).
+Hackura has now been built, installed and driven by testers across the **Acura RDX (2019–2021)** and **Acura TLX (2021–2023)** line, on cars owned by different people — including the primary development car (a 2021 RDX) and an independent tester's 2019 RDX (different phone). All use the same Gen1 "D‑generation" touchpad head unit (Android 5.1.1, 1920×720). The vehicle‑specific native library extracted from different cars came out **byte‑identical** — strong evidence the result tracks the head‑unit generation, not the model year. The refreshed **2022+ RDX/MDX** and **2025+ MDX** are out of scope (they already have full‑screen Android Auto built in).
 
 ## November 4–5, 2026
 
