@@ -6,14 +6,14 @@
 
 *Fill the whole screen. Go wireless without a dongle. Point with your finger, not arrow keys.*
 
-**🧪 Status: compatibility testing — there is no public installer yet.**
-Last updated 2026‑12‑09 · Not affiliated with Honda, Acura, or Google.
+**🧪 Status: closed beta — the build‑from‑your‑car setup kit is available below.**
+Last updated 2026‑12‑18 · Not affiliated with Honda, Acura, or Google.
 
 </div>
 
 ---
 
-> **You can't download and install Hackura today.** It's experimental research, built and tested on a single owner's own car. This page explains what it does, what it deliberately can't do, and where the project stands — in plain language.
+> **Hackura is in closed beta — there's now a setup kit you can download and run.** It's still experimental, built and tested on a handful of real cars. Because the pieces that make this work live *inside your own car*, there's no one‑size app to hand out — instead the kit **builds your own copy from your own vehicle** and installs it (Windows PC + a USB cable). This page explains what it does, what it deliberately can't do, and how to try it — in plain language.
 
 ## Contents
 
@@ -72,16 +72,34 @@ Hackura does **not** replace or modify your car's built‑in Android Auto, or an
 
 ## Where the project stands
 
-Hackura is **experimental research**, built and car‑tested on real vehicles — **two so far** (a 2019 and a 2021 Acura RDX, owned and driven by different people). There is still **no installer to download yet**, for two honest reasons:
+Hackura is **experimental research**, built and car‑tested on real vehicles — a 2019 and a 2021 Acura RDX, owned and driven by different people. It's now in **closed beta**: the **setup tool** is available (see below). Two things to keep in mind, honestly:
 
-1. **It's still being tested.** Every change is flashed to a real car and checked one at a time. Compatibility across model years and firmware versions hasn't been worked out yet.
-2. **It can't ship as one app for everyone.** Making Android Auto run this way depends on material that lives inside *your own car*. An app that already contained that material couldn't be handed out. The plan is a **setup tool** each owner runs once to build their own copy from their own vehicle — and that tool isn't released yet either.
+1. **It's still being tested.** Every change is flashed to a real car and checked one at a time. Compatibility across model years and firmware versions is still being worked out — which is exactly what the beta is for.
+2. **There's no one‑size app — and there can't be.** Making Android Auto run this way depends on material that lives inside *your own car*. An app that already contained that material couldn't be handed out. So instead of a prebuilt app, the **setup kit** each owner runs once **builds their own copy from their own vehicle**. Nothing proprietary is shipped or shared.
 
-When something is ready for wider testing, it will be announced here.
+Newer builds and findings are announced here as testing continues.
 
 ## Can I try it on my car?
 
-**Not yet** — there's no public installer today. But compatibility testing has started, and so far it's going well.
+**Yes — closed beta.** Here's how it works.
+
+### Download
+➡️ **[HackuraTesterKit‑T400c.zip](downloads/HackuraTesterKit-T400c.zip)** — the setup kit (Windows). It's **scrub‑clean**: it contains no credentials and no car‑specific material. It builds your copy from *your* car.
+
+### What you need
+- A **Windows PC** and a **USB‑A → USB‑C cable** (an ordinary phone cable) to connect the PC to the head unit.
+- 10–15 minutes with the car parked and switched on.
+- That's it — the kit fetches the one‑time build tools it needs on its own (no Android Studio setup required).
+
+### Steps
+1. Unzip the kit and run **`Hackura-Installer.cmd`**.
+2. Click **Compatibility check** first — it reads your head unit and installs nothing. If it reports a supported Gen1 head unit, continue.
+3. Click **Build from car** — it reads the vehicle‑specific pieces from your own car over USB and builds your personal copy.
+4. Click **Install**, and follow the on‑screen prompts (you'll tap **Allow** on the car screen once).
+
+A full step‑by‑step walkthrough (`USING-THE-INSTALLER.md`) is included inside the kit.
+
+> ⚠️ **This is beta — expect rough edges.** If something misbehaves, the installer's **Copy car logs** (or the app's **Save logs**) produces a file you can share — that's what moves the project forward. The installer's **Uninstall** puts the car back to stock.
 
 **What matters is the head unit, not the model year.** These cars use a Gen1 "D‑generation" touchpad head unit (Android 5.1.1, 1920×720). Any RDX or TLX on that same head unit should behave the same — which is exactly what the testing is confirming.
 
@@ -117,8 +135,9 @@ Not sure which head unit you have? The installer's **Compatibility check** reads
 
 ## For developers
 
-This repository is a **sanitized research snapshot** — the source, the findings, and the reasoning behind each change. It is **not** a packaged app and does **not** contain the working receiver, any installer, vendor libraries, or protocol credentials.
+This repository is a **sanitized research snapshot** — the source, the findings, and the reasoning behind each change. The beta **setup kit** (in [`downloads/`](downloads/)) builds and installs a working copy from your own car; the repo itself still contains **no** vendor libraries, protocol credentials, or prebuilt receiver — those are produced locally, from your vehicle.
 
+- 📦 **[Beta setup kit](downloads/HackuraTesterKit-T400c.zip)** — build & install from your own car (Windows)
 - 🧭 **[START-HERE.md](START-HERE.md)** — a map of the whole repo
 - 🔧 **[Porting to another car](PORTING.md)** — an honest rundown of what adapting it involves
 - 📂 **Receiver source** — [`analysis/parallel-aa-receiver/`](analysis/parallel-aa-receiver/)

@@ -1,6 +1,6 @@
 # Start here
 
-New to this repo? Read the **[README](README.md)** first — it explains what Hackura is, what it can and can't do, and that there is **no public installer yet** (the project is in compatibility testing).
+New to this repo? Read the **[README](README.md)** first — it explains what Hackura is, what it can and can't do, and how to try the **closed‑beta setup kit** (it builds your copy from your own car).
 
 This page is the map of everything else.
 
@@ -12,7 +12,7 @@ This page is the map of everything else.
 
 ## If you're a developer or researcher
 
-This repository is a **sanitized research snapshot** — source, findings, and the reasoning behind each change. It is not a packaged app, and it does **not** contain the working receiver, any installer, vendor libraries, or protocol credentials.
+This repository is a **sanitized research snapshot** — source, findings, and the reasoning behind each change. The beta **setup kit** in [`downloads/`](downloads/) builds and installs a working copy from your own car; the repo itself contains **no** vendor libraries, protocol credentials, or prebuilt receiver.
 
 - **[Using this on another car](PORTING.md)** — an honest rundown of what adapting it involves.
 - **The receiver source** — `analysis/parallel-aa-receiver/usb-helper/source/` (effective sources, override shared files by name) and `analysis/parallel-aa-receiver/src/` (shared).
@@ -25,8 +25,9 @@ Portable host tests (JDK 17, no car needed):
 ./tools/car-test/Test-PublicReceiverChanges.ps1
 ```
 
-## The one thing you can actually run
+## Things you can actually run
 
+- **[Beta setup kit](downloads/HackuraTesterKit-T400c.zip)** (`HackuraTesterKit-T400c.zip`) — the Windows setup tool. It reads the vehicle‑specific pieces from **your own car** over USB, builds your personal copy, and installs it. Scrub‑clean: no credentials or car material are shipped in it. See the README's **[Can I try it on my car?](README.md#can-i-try-it-on-my-car)** for steps.
 - **[Diagnostic app](diagnostic-app/README.md)** — a small, separate, credential-free Android app you can build, sign with your own key, and install. It only reports a screen's display geometry, raw input, and a short test tone. It is **not** an Android Auto receiver and does not connect to a phone — it's a way to read what a given head unit does. Build it with your own signing identity and keep your password and key out of chat, logs, and Git.
 
 ## Ground rules if you experiment on your own car

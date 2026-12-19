@@ -1,13 +1,13 @@
 {
-  "snapshotDate": "2026-12-09",
+  "snapshotDate": "2026-12-18",
   "privateHistoryIncluded": false,
   "sanitized": true,
-  "note": "Curated end-user snapshot: receiver source, docs, diagnostic app, tools and scripts. Raw research/evidence kept in the private repository.",
+  "note": "Curated end-user snapshot: beta setup kit, receiver source, docs, diagnostic app, tools and scripts. Raw research/evidence kept in the private repository.",
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 436,
-      "sha256": "1b25f3b7704ea938df874ecec4cb4b1207e357455be0240c823e112f436db301"
+      "bytes": 574,
+      "sha256": "c263d6fa340fb07ee61ba07ff5481c0a89612c1e453f236d33e74cd502fd8d23"
     },
     {
       "path": "CURRENT-FINDINGS.md",
@@ -26,13 +26,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 9414,
-      "sha256": "3a7f171afc97a0f34b3fe430a71b1ad4b4f9bf9635f8396b626854075e5fd587"
+      "bytes": 11271,
+      "sha256": "6488578e248220a494034130ace5fe7bbdb79360a9482f399240bd47b71e7027"
     },
     {
       "path": "START-HERE.md",
-      "bytes": 2452,
-      "sha256": "4d22427e8a3aab0855d0951817a769cf684847c328c2fbee4635db7ecc27a5d2"
+      "bytes": 2903,
+      "sha256": "f01f004562252227b0cfe25a3da21cc2b753f5af626fb6e58a74ede07b8a719e"
     },
     {
       "path": "analysis/parallel-aa-receiver/src/com/google/android/projection/common/BufferPool.java",
@@ -235,6 +235,11 @@
       "sha256": "0d4fb154857d02ae1ab24e23cea9220d0ba1af3df1132a6ebb11ccfc54b199bb"
     },
     {
+      "path": "downloads/HackuraTesterKit-T400c.zip",
+      "bytes": 4180670,
+      "sha256": "b351ed0bd17252fc6e8702aa61d533417a1a07500e949a908c9549b10f37c22e"
+    },
+    {
       "path": "downloads/headunit-diagnostics-0.1.0-build.json",
       "bytes": 987,
       "sha256": "8e6fe841d677cd3334e4fa5e41c273983bffb600b8d8a836b2cd1ff3fa2b5933"
@@ -243,6 +248,11 @@
       "path": "downloads/headunit-diagnostics-0.1.0.apk",
       "bytes": 16731,
       "sha256": "6727ea2dbbd93f19e477dc9467573adfce50a9081c1b889be771c31e03718473"
+    },
+    {
+      "path": "installer-latest.json",
+      "bytes": 768,
+      "sha256": "076d5f772b3d69493601d99699d4d5726b64f425f91c0f494ca83528d5c1ba2e"
     },
     {
       "path": "scripts/Analyze-RdxArchives.ps1",

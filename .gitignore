@@ -32,3 +32,6 @@ photos/
 
 # The sole reviewed, credential-free public diagnostic binary.
 !downloads/headunit-diagnostics-0.1.0.apk
+
+# Beta setup-tool kit (scrub-clean: no credentials/car material; builds from the owner's own car).
+!downloads/HackuraTesterKit-T400c.zip

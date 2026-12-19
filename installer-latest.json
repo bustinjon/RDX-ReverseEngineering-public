@@ -1,0 +1,9 @@
+{
+  "_comment": "Hackura installer version marker. The installer reads this on startup and recommends an update only when 'version' here is newer than the installer's own built-in version. 'version' is compared against the installer app version (currently 1.0), NOT the kit label, so it stays 1.0 until the installer app itself is bumped. 'latestKit' is informational.",
+  "version": "1.0",
+  "latestKit": "T400c",
+  "message": "Latest Hackura setup kit: T400c. Download it from the GitHub Releases/downloads folder or the Discord.",
+  "url": "https://github.com/bustinjon/RDX-ReverseEngineering-public/raw/main/downloads/HackuraTesterKit-T400c.zip",
+  "downloadBase": "https://raw.githubusercontent.com/bustinjon/RDX-ReverseEngineering-public/main/",
+  "files": []
+}
