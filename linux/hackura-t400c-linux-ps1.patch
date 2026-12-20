@@ -1,0 +1,341 @@
+diff -ruN a/builder/Build-RdxUsbHelper.ps1 b/builder/Build-RdxUsbHelper.ps1
+--- a/builder/Build-RdxUsbHelper.ps1	2026-12-12 11:45:32.000000000 -0500
++++ b/builder/Build-RdxUsbHelper.ps1	2026-12-20 13:04:19.587598469 -0500
+@@ -22,6 +22,7 @@
+ )
+ 
+ $ErrorActionPreference = 'Stop'
++$exe = if ($IsLinux -or $IsMacOS) { '' } else { '.exe' }
+ $project = if ($ProjectRoot) { (Resolve-Path -LiteralPath $ProjectRoot).Path } else { (Resolve-Path './analysis/parallel-aa-receiver').Path }
+ $javaHome = if ($JavaHome) { $JavaHome } else { 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot' }
+ $sdk = if ($Sdk) { $Sdk } else { 'C:/Program Files (x86)/Android/android-sdk' }
+@@ -43,7 +44,7 @@
+     return $best
+ }
+ if ($Sdk) {
+-    $tools = Resolve-SdkDir "$sdk/build-tools" '32.0.0' 32 'aapt.exe'
++    $tools = Resolve-SdkDir "$sdk/build-tools" '32.0.0' 32 "aapt$exe"
+     $android = (Resolve-SdkDir "$sdk/platforms" 'android-33' 33 'android.jar') + '/android.jar'
+     Write-Host "  Toolchain: build-tools $(Split-Path $tools -Leaf), platform $(Split-Path (Split-Path $android) -Leaf)" -ForegroundColor DarkGray
+ } else {
+@@ -140,24 +141,24 @@
+ # note still goes to stderr, which is why this (and every native tool below) runs through Invoke-Native. source/target 7
+ # is intentional for the API 22 (Android 5.1) runtime and does not affect the emitted bytecode (the APK stays byte-for-byte).
+ Invoke-Native 'javac' "$buildDir/javac.log" {
+-    & "$javaHome/bin/javac.exe" -encoding UTF-8 -source 7 -target 7 -nowarn -Xlint:-options `
++    & "$javaHome/bin/javac$exe" -encoding UTF-8 -source 7 -target 7 -nowarn -Xlint:-options `
+         -bootclasspath $android -d "$buildDir/classes" @allSources
+ }
+ Write-Host "  Compiled" -ForegroundColor Green
+ 
+ # --- DEX ---
+ Invoke-Native 'jar' "$buildDir/jar.log" {
+-    & "$javaHome/bin/jar.exe" cf "$buildDir/classes.jar" -C "$buildDir/classes" .
++    & "$javaHome/bin/jar$exe" cf "$buildDir/classes.jar" -C "$buildDir/classes" .
+ }
+ Invoke-Native 'D8' "$buildDir/d8.log" {
+-    & "$javaHome/bin/java.exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 `
++    & "$javaHome/bin/java$exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 `
+         --min-api 21 --lib $android --output "$buildDir/dex" "$buildDir/classes.jar"
+ }
+ Write-Host "  DEXed" -ForegroundColor Green
+ 
+ # --- Package (uses usb-helper manifest + resources) ---
+ Invoke-Native 'aapt' "$buildDir/aapt.log" {
+-    & "$tools/aapt.exe" package -f `
++    & "$tools/aapt$exe" package -f `
+         -M "$project/usb-helper/AndroidManifest.xml" `
+         -I $android `
+         -S "$project/usb-helper/res" `
+@@ -186,7 +187,7 @@
+ # --- Align ---
+ $aligned = "$buildDir/aligned.apk"
+ Invoke-Native 'zipalign' "$buildDir/zipalign.log" {
+-    & "$tools/zipalign.exe" -f 4 $unsigned $aligned
++    & "$tools/zipalign$exe" -f 4 $unsigned $aligned
+ }
+ 
+ # --- Sign ---
+@@ -199,7 +200,7 @@
+ $dname = if ($KeyDname) { $KeyDname } else { 'CN=RDX Parallel Receiver DEVELOPMENT ONLY, OU=Local research, O=RDX Test' }
+ if (-not (Test-Path -LiteralPath $ksFile)) {
+     Invoke-Native 'keytool' "$buildDir/keytool.log" {
+-        & "$javaHome/bin/keytool.exe" -genkeypair -alias $alias `
++        & "$javaHome/bin/keytool$exe" -genkeypair -alias $alias `
+             -keyalg RSA -keysize 2048 -validity 3650 -storetype PKCS12 `
+             -keystore $ksFile -storepass $password -keypass $password `
+             -dname $dname
+@@ -211,7 +212,7 @@
+ }
+ $signed = "$buildDir/$apkName"
+ Invoke-Native 'apksigner sign' "$buildDir/sign.log" {
+-    & "$javaHome/bin/java.exe" -jar "$tools/lib/apksigner.jar" sign `
++    & "$javaHome/bin/java$exe" -jar "$tools/lib/apksigner.jar" sign `
+         --ks $ksFile --ks-key-alias $alias `
+         --ks-pass "pass:$password" --min-sdk-version 21 `
+         --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false `
+@@ -220,11 +221,11 @@
+ 
+ # --- Verify ---
+ Invoke-Native 'API22 signature verify' "$buildDir/signature-verification.txt" {
+-    & "$javaHome/bin/java.exe" -jar "$tools/lib/apksigner.jar" verify `
++    & "$javaHome/bin/java$exe" -jar "$tools/lib/apksigner.jar" verify `
+         --min-sdk-version 22 --max-sdk-version 22 --verbose --print-certs $signed
+ }
+ Invoke-Native 'signed APK alignment verify' "$buildDir/alignment-verification.txt" {
+-    & "$tools/zipalign.exe" -c 4 $signed
++    & "$tools/zipalign$exe" -c 4 $signed
+ }
+ 
+ # --- Report ---
+diff -ruN a/builder/Hackura-Builder.ps1 b/builder/Hackura-Builder.ps1
+--- a/builder/Hackura-Builder.ps1	2026-11-17 14:46:24.000000000 -0500
++++ b/builder/Hackura-Builder.ps1	2026-12-20 13:04:19.586575307 -0500
+@@ -22,6 +22,7 @@
+     [string]$KeyDir = ''         # persistent owner signing-key dir (reused across builds; default = <OutDir>\key)
+ )
+ $ErrorActionPreference = 'Stop'
++$exe = if ($IsLinux -or $IsMacOS) { '' } else { '.exe' }
+ 
+ $Bx = @{
+     Here = $PSScriptRoot
+@@ -32,16 +33,16 @@
+     AaPkg = 'com.honda.androidauto.projection.sink'
+     # Toolchain (same locations the reference build scripts/Build-RdxUsbHelper.ps1 use).
+     Sdk = 'C:/Program Files (x86)/Android/android-sdk'
+-    Dexdump = 'C:/Program Files (x86)/Android/android-sdk/build-tools/32.0.0/dexdump.exe'
+-    Adb = 'C:/Program Files (x86)/Android/android-sdk/platform-tools/adb.exe'
++    Dexdump = "C:/Program Files (x86)/Android/android-sdk/build-tools/32.0.0/dexdump$exe"
++    Adb = "C:/Program Files (x86)/Android/android-sdk/platform-tools/adb$exe"
+     # Default head-unit profile + button map (today's RDX codes); the live button capture refines these per car.
+     Profile = 'acura-rdx-2021-D.1.6.4'
+ }
+ # Tester Kit: point dexdump + adb at the tester's own SDK when one is supplied.
+ if ($Sdk) {
+     $Bx.Sdk = $Sdk
+-    $Bx.Dexdump = "$Sdk/build-tools/32.0.0/dexdump.exe"
+-    $Bx.Adb = "$Sdk/platform-tools/adb.exe"
++    $Bx.Dexdump = "$Sdk/build-tools/32.0.0/dexdump$exe"
++    $Bx.Adb = "$Sdk/platform-tools/adb$exe"
+ }
+ 
+ function Say([ValidateSet('INFO','STEP','OK','WARN','ERROR','DONE')][string]$Level, [string]$Text) {
+@@ -309,7 +310,7 @@
+ }
+ 
+ # ---------------------------------------------------------------- build (reuses the parameterized reference build)
+-function Get-ProjectRoot { (Resolve-Path (Join-Path $Bx.Here '..\..')).Path }
++function Get-ProjectRoot { (Resolve-Path (Join-Path $Bx.Here '../..')).Path }
+ 
+ # Per-owner signing key, made on the owner's laptop and kept there (never shipped). Created once, then reused.
+ function Get-OwnerKey([string]$KeyDir) {
+@@ -329,7 +330,7 @@
+     if (-not (Test-Path -LiteralPath $CredsFileArg)) { throw "platform.creds not found: $CredsFileArg (run Extract first)" }
+     if (-not (Test-Path -LiteralPath $NativeLibArg)) { throw "native library not found: $NativeLibArg" }
+     $root = Get-ProjectRoot
+-    $build = if ($BuildScript) { $BuildScript } else { Join-Path $root 'scripts\Build-RdxUsbHelper.ps1' }
++    $build = if ($BuildScript) { $BuildScript } else { Join-Path $root 'scripts/Build-RdxUsbHelper.ps1' }
+     if (-not (Test-Path -LiteralPath $build)) { throw "reference build script not found: $build" }
+     $key = Get-OwnerKey $KeyDir
+     $outDir = Split-Path -Parent $OutApk; if ($outDir) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
+@@ -355,7 +356,7 @@
+     $root = Get-ProjectRoot
+     # Honor the tester's configured SDK (D4): the hardcoded default made a valid build fail verification
+     # on any laptop whose SDK lives elsewhere.
+-    $aapt = "$($Bx.Sdk)/build-tools/32.0.0/aapt.exe"
++    $aapt = "$($Bx.Sdk)/build-tools/32.0.0/aapt$exe"
+     $r = [ordered]@{ Apk = $ApkPath }
+     if (Test-Path -LiteralPath $aapt) {
+         $dump = & $aapt dump badging $ApkPath 2>&1 | Out-String
+diff -ruN a/installer/Hackura-Installer.ps1 b/installer/Hackura-Installer.ps1
+--- a/installer/Hackura-Installer.ps1	2026-12-18 15:48:52.000000000 -0500
++++ b/installer/Hackura-Installer.ps1	2026-12-20 13:04:19.586682096 -0500
+@@ -15,11 +15,22 @@
+     [switch]$EngineOnly         # GUI worker: load the functions only
+ )
+ $ErrorActionPreference = 'Stop'
++$isUnix = ($IsLinux -or $IsMacOS)
++$exe = if ($isUnix) { '' } else { '.exe' }
++
++$defaultAdb = if ($isUnix) {
++    $sdkAdb = Join-Path (Split-Path $PSScriptRoot -Parent) 'prereqs/android-sdk/platform-tools/adb'
++    if (Test-Path -LiteralPath $sdkAdb) { $sdkAdb }
++    elseif (Get-Command adb -ErrorAction SilentlyContinue) { (Get-Command adb).Source }
++    else { 'adb' }
++} else {
++    Join-Path $PSScriptRoot 'adb\adb.exe'
++}
+ 
+ $Rdx = @{
+     Here      = $PSScriptRoot
+     Pkg       = 'com.rdx.fullscreen.usbhelper'
+-    Adb       = $(if ($AdbPath) { $AdbPath } else { Join-Path $PSScriptRoot 'adb\adb.exe' })
++    Adb       = $(if ($AdbPath) { $AdbPath } else { $defaultAdb })
+     AdbPrefix = $AdbPrefix
+     Serial    = $null
+     Sync      = $null
+@@ -31,7 +42,7 @@
+ $Rdx.MeShort  = $Rdx.Pkg + '/.PermissionClickService'
+ $Rdx.ScanKeys = @('wifi_scan_interval_p2p_connected_ms', 'wifi_supplicant_scan_interval_ms', 'wifi_framework_scan_interval_ms')
+ $Rdx.Quiet    = '300000'
+-$Rdx.Apk      = Join-Path $PSScriptRoot 'app\hackura.apk'
++$Rdx.Apk      = Join-Path $PSScriptRoot 'app/hackura.apk'
+ $Rdx.AllowUntested = [bool]$AllowUntested
+ $Rdx.LogDir   = Join-Path $PSScriptRoot 'logs'
+ # Installer self-version + where it looks for the latest. On startup the installer reads this small marker from the
+@@ -45,8 +56,8 @@
+     if (-not (Test-Path -LiteralPath $Path)) { return $null }
+     try { return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json) } catch { return $null }
+ }
+-$Rdx.Build = Read-JsonFile (Join-Path $PSScriptRoot 'app\build.json')
+-$Rdx.Known = @(Read-JsonFile (Join-Path $PSScriptRoot 'app\known-builds.json'))
++$Rdx.Build = Read-JsonFile (Join-Path $PSScriptRoot 'app/build.json')
++$Rdx.Known = @(Read-JsonFile (Join-Path $PSScriptRoot 'app/known-builds.json'))
+ # Tester Kit only: build-config.json makes this installer able to build Hackura from the tester's own car
+ # (the operator copy has no build-config.json, so the Build button never appears for them).
+ $Rdx.BuildCfg = Read-JsonFile (Join-Path $PSScriptRoot 'build-config.json')
+@@ -214,7 +225,11 @@
+     $all += $AdbArgs
+     $psi = New-Object Diagnostics.ProcessStartInfo
+     $psi.FileName = $Rdx.Adb
+-    $psi.Arguments = (($Rdx.AdbPrefix + ' ' + (($all | ForEach-Object { ConvertTo-WinArg $_ }) -join ' ')).Trim())
++    if ($isUnix -and -not $Rdx.AdbPrefix) {
++        foreach ($arg in $all) { [void]$psi.ArgumentList.Add([string]$arg) }
++    } else {
++        $psi.Arguments = (($Rdx.AdbPrefix + ' ' + (($all | ForEach-Object { ConvertTo-WinArg $_ }) -join ' ')).Trim())
++    }
+     $psi.UseShellExecute = $false
+     $psi.CreateNoWindow = $true
+     $psi.RedirectStandardOutput = $true
+@@ -420,7 +435,7 @@
+     $src = '/sdcard/Android/data/' + $Rdx.Pkg + '/files/logs'
+     $ls = Sh "ls $src"
+     if (-not $ls.Ok -or -not $ls.Out) { Say INFO 'No saved Hackura logs on the car.'; return $null }
+-    $dest = Join-Path $Rdx.Here ('car-logs\headunit-logs-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
++    $dest = Join-Path $Rdx.Here ('car-logs/headunit-logs-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+     New-Item -ItemType Directory -Path $dest -Force | Out-Null
+     $r = Invoke-Adb @('pull', ($src + '/.'), $dest) 600
+     $n = @(Get-ChildItem -LiteralPath $dest -Recurse -File).Count
+@@ -806,6 +821,7 @@
+ # neither, the installer offers to fetch a verified copy into prereqs\ (Install-PrereqJdk / Install-PrereqSdk).
+ function Resolve-KitPath([string]$Relative) {
+     if (-not $Relative) { return $null }
++    if ($isUnix) { $Relative = $Relative.Replace('\', '/') }
+     if ([IO.Path]::IsPathRooted($Relative)) { return $Relative }
+     return [IO.Path]::GetFullPath((Join-Path $Rdx.Here $Relative))
+ }
+@@ -821,13 +837,18 @@
+         'Semeru\jdk-17*', 'AdoptOpenJDK\jdk-17*', 'Android\Android Studio\jbr', 'Android\Android Studio*\jbr')
+     $homes = New-Object Collections.Generic.List[string]
+     if ($env:JAVA_HOME) { $homes.Add($env:JAVA_HOME) }
++    if ($isUnix) {
++        $kitJdk = Join-Path (Split-Path $Rdx.Here -Parent) 'prereqs/jdk17'
++        if (Test-Path -LiteralPath $kitJdk) { $homes.Add($kitJdk) }
++        foreach ($d in (Get-ChildItem -Path '/usr/lib/jvm/*17*' -Directory -ErrorAction SilentlyContinue)) { $homes.Add($d.FullName) }
++    }
+     foreach ($r in $roots) {
+         foreach ($g in $globs) {
+             foreach ($d in (Get-ChildItem -Path (Join-Path $r $g) -Directory -ErrorAction SilentlyContinue)) { $homes.Add($d.FullName) }
+         }
+     }
+     foreach ($h in $homes) {
+-        $javac = Join-Path $h 'bin\javac.exe'
++        $javac = Join-Path $h "bin/javac$exe"
+         if (Test-Path -LiteralPath $javac) {
+             try { $v = (& $javac -version 2>&1 | Out-String) } catch { $v = '' }
+             if ($v -match 'javac\s+17[\.\s]') { return $h }
+@@ -843,7 +864,7 @@
+     if (-not (Test-Path -LiteralPath $bt)) { return $false }
+     foreach ($d in (Get-ChildItem -LiteralPath $bt -Directory -ErrorAction SilentlyContinue)) {
+         $m = [regex]::Match($d.Name, '(\d+)')
+-        if ($m.Success -and [int]$m.Groups[1].Value -ge 32 -and (Test-Path -LiteralPath (Join-Path $d.FullName 'aapt.exe'))) { return $true }
++        if ($m.Success -and [int]$m.Groups[1].Value -ge 32 -and (Test-Path -LiteralPath (Join-Path $d.FullName "aapt$exe"))) { return $true }
+     }
+     return $false
+ }
+@@ -865,6 +886,12 @@
+ function Find-AndroidSdk {
+     $cands = New-Object Collections.Generic.List[string]
+     foreach ($e in @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT)) { if ($e) { $cands.Add($e) } }
++    if ($isUnix) {
++        $kitSdk = Join-Path (Split-Path $Rdx.Here -Parent) 'prereqs/android-sdk'
++        if (Test-Path -LiteralPath $kitSdk) { $cands.Add($kitSdk) }
++        if ($env:HOME) { $cands.Add((Join-Path $env:HOME 'Android/Sdk')) }
++        $cands.Add('/opt/android-sdk')
++    }
+     if ($env:LOCALAPPDATA) { $cands.Add((Join-Path $env:LOCALAPPDATA 'Android\Sdk')) }
+     $cands.Add('C:\Android\Sdk'); $cands.Add('C:\Android\android-sdk')
+     if (${env:ProgramFiles(x86)}) { $cands.Add((Join-Path ${env:ProgramFiles(x86)} 'Android\android-sdk')) }
+@@ -1032,9 +1059,9 @@
+     $builder = Resolve-KitPath $cfg.builder
+     $buildScript = Resolve-KitPath $cfg.buildScript
+     $appSource = Resolve-KitPath $cfg.appSource
+-    $work = Resolve-KitPath $(if ($cfg.work) { $cfg.work } else { '..\work' })
+-    $javaHome = [string]$cfg.javaHome
+-    $sdk = [string]$cfg.sdk
++    $work = Resolve-KitPath $(if ($cfg.work) { $cfg.work } else { '../work' })
++    $javaHome = if ($cfg.javaHome) { Resolve-KitPath ([string]$cfg.javaHome) } else { '' }
++    $sdk = if ($cfg.sdk) { Resolve-KitPath ([string]$cfg.sdk) } else { '' }
+     foreach ($p in @(@('builder', $builder), @('build script', $buildScript), @('app source', $appSource))) {
+         if (-not $p[1] -or -not (Test-Path -LiteralPath $p[1])) { throw "The kit $($p[0]) is missing ($($p[1])). Re-extract the Tester Kit." }
+     }
+@@ -1043,7 +1070,7 @@
+     # usable one is NOT found, offer to fetch a verified copy into prereqs\ (one-time) rather than sending the tester
+     # off to install Android Studio by hand.
+     $found = @{}
+-    if (-not $javaHome -or -not (Test-Path -LiteralPath (Join-Path $javaHome 'bin\javac.exe'))) {
++    if (-not $javaHome -or -not (Test-Path -LiteralPath (Join-Path $javaHome "bin/javac$exe"))) {
+         $javaHome = ''
+         $j = Find-Jdk17
+         if ($j) { $javaHome = $j; $found.javaHome = $j; Say OK "Found JDK 17: $j" }
+@@ -1068,12 +1095,18 @@
+     if ($found.Count) { Save-BuildCfg $found }
+     if (-not $javaHome) { throw 'Could not obtain a JDK 17 (download declined or failed).' }
+     if (-not $sdk) { throw 'Could not obtain the Android SDK (download declined or failed).' }
+-    if (-not (Test-Path -LiteralPath (Join-Path $javaHome 'bin\javac.exe'))) { throw "javac not found under the JDK path ($javaHome)." }
++    if (-not (Test-Path -LiteralPath (Join-Path $javaHome "bin/javac$exe"))) { throw "javac not found under the JDK path ($javaHome)." }
+     if (-not (Test-SdkComplete $sdk)) { throw "The Android SDK at $sdk is missing build-tools 32.0.0+ or an Android platform API 33+." }
+     # The builder and the reference build run on Windows PowerShell 5.1 (built into Windows), so no PowerShell 7 is
+     # needed. Prefer the built-in 5.1 host; fall back to whatever powershell/pwsh is on PATH.
+-    $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+-    if (-not (Test-Path -LiteralPath $psExe)) {
++    $psExe = $null
++    if ($isUnix) {
++        $psExe = (Get-Process -Id $PID).Path
++    } elseif ($env:SystemRoot) {
++        $cand = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
++        if (Test-Path -LiteralPath $cand) { $psExe = $cand }
++    }
++    if (-not $psExe -or -not (Test-Path -LiteralPath $psExe)) {
+         $alt = (Get-Command powershell.exe -ErrorAction SilentlyContinue)
+         if (-not $alt) { $alt = (Get-Command pwsh -ErrorAction SilentlyContinue) }
+         if (-not $alt) { throw 'No PowerShell host found to run the build.' }
+@@ -1082,7 +1115,7 @@
+ 
+     # The owner signing key must survive across builds (D3): a rebuild signs with the SAME key so an update can
+     # install over a previous owner build. Keep it OUTSIDE the work dir (which is wiped every build), local only.
+-    $keyDir = Resolve-KitPath $(if ($cfg.keyDir) { $cfg.keyDir } else { '..\owner-key' })
++    $keyDir = Resolve-KitPath $(if ($cfg.keyDir) { $cfg.keyDir } else { '../owner-key' })
+ 
+     Assert-Car   # pins the car; the build pulls from this one only
+     Say STEP 'Building Hackura from your car (about a minute). This pulls your car''s material read-only and compiles locally.'
+@@ -1090,13 +1123,17 @@
+     New-Item -ItemType Directory -Force -Path $work | Out-Null
+     New-Item -ItemType Directory -Force -Path $keyDir | Out-Null   # persistent; never wiped
+     # The bundled adb must be first on PATH so the builder talks to the same car.
+-    $env:PATH = (Split-Path $Rdx.Adb) + ';' + $env:PATH
++    $env:PATH = (Split-Path $Rdx.Adb) + [IO.Path]::PathSeparator + $env:PATH
+     $buildArgs = @('-NoProfile', '-File', $builder, '-Action', 'All', '-Live', '-IAuthorizeLiveStep',
+         '-Serial', $Rdx.Serial, '-OutDir', $work, '-KeyDir', $keyDir, '-ProjectRoot', $appSource,
+         '-JavaHome', $javaHome, '-Sdk', $sdk, '-BuildScript', $buildScript)
+     $psi = New-Object Diagnostics.ProcessStartInfo
+     $psi.FileName = $psExe
+-    $psi.Arguments = (($buildArgs | ForEach-Object { ConvertTo-WinArg $_ }) -join ' ')
++    if ($isUnix) {
++        foreach ($arg in $buildArgs) { [void]$psi.ArgumentList.Add([string]$arg) }
++    } else {
++        $psi.Arguments = (($buildArgs | ForEach-Object { ConvertTo-WinArg $_ }) -join ' ')
++    }
+     $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+     $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
+     $p = [Diagnostics.Process]::Start($psi)

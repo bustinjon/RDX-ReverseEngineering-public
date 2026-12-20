@@ -89,7 +89,7 @@ Newer builds and findings are announced here as testing continues.
 ➡️ **[Get the latest kit from the Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — the current build is **T400c** (`HackuraTesterKit-T400c.zip`). The kit is **scrub‑clean**: no credentials and no car‑specific material. It builds your copy from *your* car.
 
 ### What you need
-- A **Windows PC** and a **USB‑A → USB‑C cable** (an ordinary phone cable) to connect the PC to the head unit.
+- A **Windows PC** (or **Linux x86_64** — see [`linux/README-LINUX.md`](linux/README-LINUX.md)) and a **USB‑A → USB‑C cable** (an ordinary phone cable) to connect the PC to the head unit.
 - 10–15 minutes with the car parked and switched on.
 - That's it — the kit fetches the one‑time build tools it needs on its own (no Android Studio setup required).
 
@@ -138,6 +138,7 @@ Not sure which head unit you have? The installer's **Compatibility check** reads
 This repository is a **sanitized research snapshot** — the source, the findings, and the reasoning behind each change. The beta **setup kit** (on the [Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)) builds and installs a working copy from your own car; the repo itself still contains **no** vendor libraries, protocol credentials, or prebuilt receiver — those are produced locally, from your vehicle.
 
 - 📦 **[Beta setup kit (Releases)](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — build & install from your own car (Windows)
+- 🐧 **[Linux installer & guide](linux/README-LINUX.md)** — native Linux x86_64 CLI launcher & PowerShell Core compatibility patch (`hackura.sh`)
 - 🧭 **[START-HERE.md](START-HERE.md)** — a map of the whole repo
 - 🔧 **[Porting to another car](PORTING.md)** — an honest rundown of what adapting it involves
 - 📂 **Receiver source** — [`analysis/parallel-aa-receiver/`](analysis/parallel-aa-receiver/)

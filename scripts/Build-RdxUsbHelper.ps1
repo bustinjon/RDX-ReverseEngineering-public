@@ -1,4 +1,4 @@
-## Build USB Helper APK — combines usb-helper/source/ + src/ (helper takes precedence on dupes)
+﻿## Build USB Helper APK — combines usb-helper/source/ + src/ (helper takes precedence on dupes)
 ## Package: com.rdx.fullscreen.usbhelper
 ## Usage: .\scripts\Build-RdxUsbHelper.ps1 [-Version "v6h"]
 ## Hackura Builder (per-owner) may override the car-derived inputs and the signing key. All of these are OPTIONAL;
@@ -15,9 +15,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$exe = if ($IsLinux -or $IsMacOS) { '' } else { '.exe' }
 $project = (Resolve-Path './analysis/parallel-aa-receiver').Path
-$javaHome = 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot'
-$sdk = 'C:/Program Files (x86)/Android/android-sdk'
+$javaHome = if ($env:JAVA_HOME) { $env:JAVA_HOME } else { 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot' }
+$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { 'C:/Program Files (x86)/Android/android-sdk' }
 $tools = "$sdk/build-tools/32.0.0"
 $android = "$sdk/platforms/android-33/android.jar"
 
@@ -92,21 +93,21 @@ $sourceHashes = @($allSources | ForEach-Object { Get-FileHash -LiteralPath $_ -A
 Write-Host "  Sources: $($helperSources.Count) helper + $($sharedSources.Count) shared = $($allSources.Count) total" -ForegroundColor Green
 
 # --- Compile ---
-& "$javaHome/bin/javac.exe" -encoding UTF-8 -source 7 -target 7 `
+& "$javaHome/bin/javac$exe" -encoding UTF-8 -source 7 -target 7 `
     -bootclasspath $android -d "$buildDir/classes" @allSources *> "$buildDir/javac.log"
 Check-Exit 'javac'
 Write-Host "  Compiled" -ForegroundColor Green
 
 # --- DEX ---
-& "$javaHome/bin/jar.exe" cf "$buildDir/classes.jar" -C "$buildDir/classes" .
+& "$javaHome/bin/jar$exe" cf "$buildDir/classes.jar" -C "$buildDir/classes" .
 Check-Exit 'jar'
-& "$javaHome/bin/java.exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 `
+& "$javaHome/bin/java$exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 `
     --min-api 21 --lib $android --output "$buildDir/dex" "$buildDir/classes.jar" *> "$buildDir/d8.log"
 Check-Exit 'D8'
 Write-Host "  DEXed" -ForegroundColor Green
 
 # --- Package (uses usb-helper manifest + resources) ---
-& "$tools/aapt.exe" package -f `
+& "$tools/aapt$exe" package -f `
     -M "$project/usb-helper/AndroidManifest.xml" `
     -I $android `
     -S "$project/usb-helper/res" `
@@ -131,7 +132,7 @@ try {
 
 # --- Align ---
 $aligned = "$buildDir/aligned.apk"
-& "$tools/zipalign.exe" -f 4 $unsigned $aligned *> "$buildDir/zipalign.log"
+& "$tools/zipalign$exe" -f 4 $unsigned $aligned *> "$buildDir/zipalign.log"
 Check-Exit 'zipalign'
 
 # --- Sign ---
@@ -143,7 +144,7 @@ $password = if ($Keystore) { $KeystorePass } else { $env:RDX_SIGNING_PASSWORD }
 $alias = if ($Keystore) { $KeyAlias } else { $env:RDX_SIGNING_PASSWORD }
 $dname = if ($KeyDname) { $KeyDname } else { 'CN=RDX Parallel Receiver DEVELOPMENT ONLY, OU=Local research, O=RDX Test' }
 if (-not (Test-Path -LiteralPath $ksFile)) {
-    & "$javaHome/bin/keytool.exe" -genkeypair -alias $alias `
+    & "$javaHome/bin/keytool$exe" -genkeypair -alias $alias `
         -keyalg RSA -keysize 2048 -validity 3650 -storetype PKCS12 `
         -keystore $ksFile -storepass $password -keypass $password `
         -dname $dname `
@@ -155,7 +156,7 @@ $apkName = if ($Version) { "rdx-usb-helper-$Version.apk" } else {
     "rdx-usb-helper-0.1.0-usb-helper-development.apk"
 }
 $signed = "$buildDir/$apkName"
-& "$javaHome/bin/java.exe" -jar "$tools/lib/apksigner.jar" sign `
+& "$javaHome/bin/java$exe" -jar "$tools/lib/apksigner.jar" sign `
     --ks $ksFile --ks-key-alias $alias `
     --ks-pass "env:RDX_SIGNING_PASSWORD" --min-sdk-version 21 `
     --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false `
@@ -163,11 +164,11 @@ $signed = "$buildDir/$apkName"
 Check-Exit 'apksigner sign'
 
 # --- Verify ---
-& "$javaHome/bin/java.exe" -jar "$tools/lib/apksigner.jar" verify `
+& "$javaHome/bin/java$exe" -jar "$tools/lib/apksigner.jar" verify `
     --min-sdk-version 22 --max-sdk-version 22 --verbose --print-certs $signed `
     *> "$buildDir/signature-verification.txt"
 Check-Exit 'API22 signature verify'
-& "$tools/zipalign.exe" -c 4 $signed *> "$buildDir/alignment-verification.txt"
+& "$tools/zipalign$exe" -c 4 $signed *> "$buildDir/alignment-verification.txt"
 Check-Exit 'signed APK alignment verify'
 
 # --- Report ---
