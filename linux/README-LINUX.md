@@ -30,9 +30,18 @@ Native **Linux x86_64** CLI launcher, prerequisite bootstrapper, and cross-platf
 
 ## Quick Start (Linux)
 
-### 1. Download the official kit and add the Linux launcher (on Wi-Fi)
+### 1. Get the kit (on Wi-Fi)
 
-Download the latest `HackuraTesterKit-T400c.zip` from the [Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest), unzip it, copy `linux/hackura.sh` and `linux/hackura-t400c-linux-ps1.patch` into the unzipped folder, and run setup:
+**Ready-made Linux kit (easiest).** If `HackuraTesterKit-T400c-Linux.zip` is listed on the [Releases page](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest), download it and run setup. The launcher is included and the Linux patch is already applied:
+
+```bash
+unzip HackuraTesterKit-T400c-Linux.zip
+cd HackuraTesterKit-T400c-Linux
+chmod +x hackura.sh
+./hackura.sh setup
+```
+
+**Or add Linux support to the standard kit.** Download `HackuraTesterKit-T400c.zip` from the same page, unzip it, and copy `linux/hackura.sh` and `linux/hackura-t400c-linux-ps1.patch` from this repository into the unzipped folder:
 
 ```bash
 unzip HackuraTesterKit-T400c.zip -d HackuraKit
@@ -42,7 +51,9 @@ chmod +x hackura.sh
 ./hackura.sh setup
 ```
 
-> On first run, `hackura.sh` automatically applies `hackura-t400c-linux-ps1.patch` if the kit's `.ps1` scripts do not yet include Unix support (and skips it automatically once merged into future release kits).
+> With the standard kit, `hackura.sh` applies the patch automatically the first time you run an action such as `check`. It skips this if the kit already has Linux support.
+
+> **Keep private:** never share your kit folder after using it. `owner-key/` holds your signing key, and `work/` and `installer/app/` hold material from your car.
 
 ### 2. Put the car in ADB mode
 

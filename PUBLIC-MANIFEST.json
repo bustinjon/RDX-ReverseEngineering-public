@@ -1,8 +1,8 @@
 {
-  "snapshotDate": "2026-12-18",
+  "snapshotDate": "2026-12-20",
   "privateHistoryIncluded": false,
   "sanitized": true,
-  "note": "Curated end-user snapshot: beta setup kit, receiver source, docs, diagnostic app, tools and scripts. Raw research/evidence kept in the private repository.",
+  "note": "Curated end-user snapshot: receiver source, docs, Linux launcher, diagnostic app, tools and scripts. Setup kits are on the Releases page. Raw research/evidence kept in the private repository. Hashes are of the files as stored in Git.",
   "files": [
     {
       "path": ".gitignore",
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11840,
-      "sha256": "a4118197896f64f5a37c18bba16f53ab187bbb2354bfb69483ad04f754e60abc"
+      "bytes": 12798,
+      "sha256": "f08803953aaad0a3a78a2b1683cc5475f128d140c54e70e2f0f51ec7b0ba619e"
     },
     {
       "path": "START-HERE.md",
@@ -250,6 +250,21 @@
       "sha256": "076d5f772b3d69493601d99699d4d5726b64f425f91c0f494ca83528d5c1ba2e"
     },
     {
+      "path": "linux/README-LINUX.md",
+      "bytes": 7568,
+      "sha256": "9080135b7dc4ef9fdf895025277e953a2cfc103939fe17a6962d8df9261e8281"
+    },
+    {
+      "path": "linux/hackura-t400c-linux-ps1.patch",
+      "bytes": 19011,
+      "sha256": "7b51c3ec503a59b29987a95eccc5207f63d59b6ec91007d1be4263ad075730cc"
+    },
+    {
+      "path": "linux/hackura.sh",
+      "bytes": 15631,
+      "sha256": "4c8a949c58e7430907901f4562542863fd870495028cdadcf03e70a8812f6dab"
+    },
+    {
       "path": "scripts/Analyze-RdxArchives.ps1",
       "bytes": 3227,
       "sha256": "13e4a3ace1419572b14105423d94a8bea005c546c38ff3dc53dec09374f193f8"
@@ -336,8 +351,8 @@
     },
     {
       "path": "scripts/Build-RdxUsbHelper.ps1",
-      "bytes": 10277,
-      "sha256": "b060c4d0a5b7493d9fa3a6636c43e7749509066a4a00469006789cb022c67f4d"
+      "bytes": 10496,
+      "sha256": "dab5252a703f724cce3053cc4fbed3a6613e8ee759731b10c11fbb2502b6754f"
     },
     {
       "path": "scripts/Capture-RdxBoundedBaseline.ps1",

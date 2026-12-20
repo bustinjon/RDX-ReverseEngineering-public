@@ -133,7 +133,11 @@ download_and_verify() {
   local url="$1" dest="$2" algo="$3" expected="$4"
   mkdir -p "$(dirname "$dest")"
   rm -f "$dest"
-  curl -fL --retry 3 -o "$dest" "$url"
+  if ! curl -fL --retry 3 -o "$dest" "$url"; then
+    rm -f "$dest"
+    echo "ERROR: Download failed: $url" >&2
+    return 1
+  fi
   local got
   if [[ "$algo" == "sha256" ]]; then
     got="$(sha256sum "$dest" | awk '{print $1}')"
@@ -195,31 +199,31 @@ install_prereqs() {
     fi
   fi
 
-  require_cmd curl
-  require_cmd tar
-  require_cmd unzip
-  require_cmd sha256sum
-  require_cmd sha1sum
+  require_cmd curl || return 1
+  require_cmd tar || return 1
+  require_cmd unzip || return 1
+  require_cmd sha256sum || return 1
+  require_cmd sha1sum || return 1
 
   local dl="$PREREQS_DIR/.downloads"
   mkdir -p "$dl"
 
   if (( need_pwsh )); then
     echo ">  Downloading & verifying PowerShell 7.7.1..."
-    download_and_verify "$PWSH_URL" "$dl/pwsh.tar.gz" sha256 "$PWSH_SHA256"
+    download_and_verify "$PWSH_URL" "$dl/pwsh.tar.gz" sha256 "$PWSH_SHA256" || return 1
     rm -rf "$PREREQS_DIR/pwsh"
     mkdir -p "$PREREQS_DIR/pwsh"
-    tar -xzf "$dl/pwsh.tar.gz" -C "$PREREQS_DIR/pwsh"
+    tar -xzf "$dl/pwsh.tar.gz" -C "$PREREQS_DIR/pwsh" || return 1
     chmod +x "$PREREQS_DIR/pwsh/pwsh"
     echo "OK PowerShell 7.7.1 ready."
   fi
 
   if (( need_jdk )); then
     echo ">  Downloading & verifying Temurin JDK 17.0.21.1+2..."
-    download_and_verify "$JDK_URL" "$dl/jdk17.tar.gz" sha256 "$JDK_SHA256"
+    download_and_verify "$JDK_URL" "$dl/jdk17.tar.gz" sha256 "$JDK_SHA256" || return 1
     rm -rf "$PREREQS_DIR/jdk17"
     mkdir -p "$PREREQS_DIR/jdk17"
-    tar -xzf "$dl/jdk17.tar.gz" --strip-components=1 -C "$PREREQS_DIR/jdk17"
+    tar -xzf "$dl/jdk17.tar.gz" --strip-components=1 -C "$PREREQS_DIR/jdk17" || return 1
     echo "OK JDK 17 ready."
   fi
 
@@ -230,21 +234,25 @@ install_prereqs() {
     local sdk_root="$PREREQS_DIR/android-sdk"
     if [[ ! -x "$sdk_root/cmdline-tools/latest/bin/sdkmanager" ]]; then
       echo ">  Downloading & verifying Android command-line tools..."
-      download_and_verify "$SDK_URL" "$dl/cmdline-tools.zip" sha1 "$SDK_SHA1"
+      download_and_verify "$SDK_URL" "$dl/cmdline-tools.zip" sha1 "$SDK_SHA1" || return 1
       rm -rf "$sdk_root/cmdline-tools"
       mkdir -p "$sdk_root/cmdline-tools"
-      unzip -q "$dl/cmdline-tools.zip" -d "$sdk_root/cmdline-tools"
-      mv "$sdk_root/cmdline-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
+      unzip -q "$dl/cmdline-tools.zip" -d "$sdk_root/cmdline-tools" || return 1
+      mv "$sdk_root/cmdline-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest" || return 1
     fi
     echo ">  Installing Android SDK packages (platform-tools, $SDK_PLATFORM, $SDK_BUILD_TOOLS)..."
     yes | "$sdk_root/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null 2>&1 || true
-    "$sdk_root/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk_root" "platform-tools" "$SDK_PLATFORM" "$SDK_BUILD_TOOLS"
+    "$sdk_root/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk_root" "platform-tools" "$SDK_PLATFORM" "$SDK_BUILD_TOOLS" || return 1
     echo "OK Android SDK ready."
   fi
 
   rm -rf "$dl"
   detect_toolchain
   export_toolchain_env
+  if [[ -z "$PWSH_BIN" || -z "$DETECTED_JAVA_HOME" || -z "$DETECTED_ANDROID_HOME" || -z "$DETECTED_ADB" ]]; then
+    echo "ERROR: Setup finished but some prerequisites are still missing. Run './hackura.sh setup' again." >&2
+    return 1
+  fi
   echo "** Linux prerequisites are ready."
 }
 
@@ -268,20 +276,23 @@ ensure_unix_ps1_patch() {
     echo "ERROR: $INSTALLER does not have Linux PowerShell compatibility applied yet and hackura-t400c-linux-ps1.patch was not found." >&2
     return 1
   fi
-  require_cmd patch
+  require_cmd patch || return 1
   echo ">  Applying Linux PowerShell compatibility patch ($(basename "$patch_file"))..."
-  (cd "$KIT_DIR" && patch -p1 --forward --batch < "$patch_file")
+  if ! (cd "$KIT_DIR" && patch -p1 --forward --batch < "$patch_file"); then
+    echo "ERROR: The Linux patch did not apply cleanly. Unzip a fresh copy of the kit and try again." >&2
+    return 1
+  fi
   echo "OK Linux PowerShell compatibility applied."
 }
 
 ensure_ready_for_action() {
   local action="$1"
-  ensure_unix_ps1_patch
+  ensure_unix_ps1_patch || return 1
   detect_toolchain
   if [[ -z "$PWSH_BIN" || -z "$DETECTED_ADB" ]]; then
-    install_prereqs prompt
+    install_prereqs prompt || return 1
   elif [[ "$action" == "Build" && ( -z "$DETECTED_JAVA_HOME" || -z "$DETECTED_ANDROID_HOME" ) ]]; then
-    install_prereqs prompt
+    install_prereqs prompt || return 1
   fi
   detect_toolchain
   export_toolchain_env
@@ -294,7 +305,7 @@ ensure_ready_for_action() {
 run_action() {
   local action="$1"
   shift || true
-  ensure_ready_for_action "$action"
+  ensure_ready_for_action "$action" || return 1
   "$PWSH_BIN" -NoLogo -NoProfile -File "$INSTALLER" -Action "$action" -AdbPath "$DETECTED_ADB" "$@"
 }
 

@@ -93,11 +93,15 @@ Newer builds and findings are announced here as testing continues.
 - 10–15 minutes with the car parked and switched on.
 - That's it — the kit fetches the one‑time build tools it needs on its own (no Android Studio setup required).
 
+📖 **New to this? Follow the [illustrated setup guide in the wiki](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki)**, with photos and screenshots of each car menu. It was written by [jefflikesbagels](https://github.com/jefflikesbagels).
+
 ### Steps
-1. Unzip the kit and run **`Hackura-Installer.cmd`**.
-2. Click **Compatibility check** first — it reads your head unit and installs nothing. If it reports a supported Gen1 head unit, continue.
-3. Click **Build from car** — it reads the vehicle‑specific pieces from your own car over USB and builds your personal copy.
-4. Click **Install**, and follow the on‑screen prompts (you'll tap **Allow** on the car screen once).
+1. Unzip the kit and run **`Hackura-Installer.cmd`**. On Linux, use [`hackura.sh`](linux/README-LINUX.md) instead.
+2. Put the car in **ADB mode** and connect the laptop ([how to, with pictures](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki/Head-Unit)).
+3. Click **Compatibility** first — it reads your head unit and installs nothing. If it reports a supported Gen1 head unit, continue.
+4. Click **Build from car** — it reads the vehicle‑specific pieces from your own car over USB and builds your personal copy.
+5. Click **Install / Update** and follow the prompts.
+6. Switch the car's USB mode back to **CARPLAY**, then [set up your phone](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki/Post-Install-Setup).
 
 A full step‑by‑step walkthrough (`USING-THE-INSTALLER.md`) is included inside the kit.
 
@@ -139,6 +143,7 @@ This repository is a **sanitized research snapshot** — the source, the finding
 
 - 📦 **[Beta setup kit (Releases)](https://github.com/bustinjon/RDX-ReverseEngineering-public/releases/latest)** — build & install from your own car (Windows)
 - 🐧 **[Linux installer & guide](linux/README-LINUX.md)** — native Linux x86_64 CLI launcher & PowerShell Core compatibility patch (`hackura.sh`)
+- 📖 **[Setup guide (wiki)](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki)** — illustrated install, settings and troubleshooting
 - 🧭 **[START-HERE.md](START-HERE.md)** — a map of the whole repo
 - 🔧 **[Porting to another car](PORTING.md)** — an honest rundown of what adapting it involves
 - 📂 **Receiver source** — [`analysis/parallel-aa-receiver/`](analysis/parallel-aa-receiver/)
