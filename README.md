@@ -157,7 +157,7 @@ This repository is a **sanitized research snapshot** — the source, the finding
 Thank you to the people helping build Hackura:
 
 - **[Yeremi Rosa (@yeskoldj)](https://github.com/yeskoldj)** — the [Linux installer](linux/README-LINUX.md) · [support Yeremi on Ko‑fi ☕](https://ko-fi.com/yeskoldj)
-- **[@jefflikesbagels](https://github.com/jefflikesbagels)** — the [illustrated setup guide](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki), including its photos and screenshots
+- **[@jefflikesbagels](https://github.com/jefflikesbagels)** — the [illustrated setup guide](https://github.com/bustinjon/RDX-ReverseEngineering-public/wiki), including its photos and screenshots · [support Jeff on Ko‑fi ☕](https://ko-fi.com/jefflikesbagels)
 - **Everyone testing on their own car** and sending back logs and reports
 
 Want to help? Open an [issue](https://github.com/bustinjon/RDX-ReverseEngineering-public/issues) or a [pull request](https://github.com/bustinjon/RDX-ReverseEngineering-public/pulls).
